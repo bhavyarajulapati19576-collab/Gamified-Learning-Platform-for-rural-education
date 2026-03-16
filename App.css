@@ -1,0 +1,756 @@
+/* ============================================
+   App.css - EduQuest Game Styles
+   Colorful, fun, beginner-friendly game UI
+   ============================================ */
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ---- CSS Variables (easy to change colors) ---- */
+:root {
+  --primary:   #6C63FF;
+  --secondary: #FF6584;
+  --green:     #4CAF50;
+  --orange:    #FF9800;
+  --blue:      #2196F3;
+  --purple:    #9C27B0;
+  --yellow:    #FFC107;
+  --bg:        #F0F4FF;
+  --card-bg:   #FFFFFF;
+  --text:      #2D3748;
+  --text-light:#718096;
+  --shadow:    0 4px 16px rgba(108,99,255,0.12);
+  --radius:    16px;
+}
+
+/* ---- Reset & Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ============================================
+   AUTH PAGE
+   ============================================ */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.auth-box {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.auth-logo {
+  font-size: 64px;
+  margin-bottom: 8px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.auth-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.4rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  color: var(--text-light);
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+/* Tab buttons: Login / Register */
+.auth-tabs {
+  display: flex;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(108,99,255,0.3);
+}
+
+/* Form inputs */
+.form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+/* Error message */
+.error-msg {
+  background: #FFF5F5;
+  color: #E53E3E;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+/* Demo hint */
+.demo-hint {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+.dashboard {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---- Navbar ---- */
+.navbar {
+  background: var(--primary);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(108,99,255,0.3);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-brand {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.nav-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-user, .nav-points, .nav-level {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.btn-logout {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: opacity 0.2s;
+}
+
+.btn-logout:hover { opacity: 0.85; }
+
+/* ---- Welcome Banner ---- */
+.welcome-banner {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.welcome-banner h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.welcome-banner p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.highlight { color: var(--yellow); }
+
+/* ---- Game Menu Buttons ---- */
+.game-menu {
+  display: flex;
+  gap: 16px;
+  padding: 28px 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.game-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 160px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+  border: 3px solid transparent;
+  gap: 6px;
+}
+
+.game-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(108,99,255,0.2);
+}
+
+.game-btn.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #f0eeff, #e8e4ff);
+}
+
+.game-btn-icon  { font-size: 2.4rem; }
+.game-btn-label {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.game-btn-sub {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+/* ---- Section Area ---- */
+.section-area {
+  padding: 0 24px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ---- Generic Section Card ---- */
+.section-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #8B7CF8);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-start {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.btn-start:hover { opacity: 0.85; }
+
+.btn-back {
+  background: none;
+  border: 2px solid #E2E8F0;
+  color: var(--text-light);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: all 0.2s;
+}
+
+.btn-back:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ============================================
+   GAMIFICATION SECTION
+   ============================================ */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 100px;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-icon  { font-size: 1.8rem; margin-bottom: 4px; }
+.stat-value { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: var(--text-light); font-weight: 600; }
+
+/* Progress bar */
+.progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.progress-bar-bg {
+  height: 18px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.progress-hint {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+/* Earn points list */
+.earn-points {
+  background: #FFF9E6;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.earn-points h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.earn-item {
+  padding: 6px 0;
+  font-size: 0.92rem;
+  border-bottom: 1px dashed #f0e0a0;
+}
+
+.earn-item:last-child { border-bottom: none; }
+
+/* Badges grid */
+.badges-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.badges-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge-card {
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 14px;
+  width: 100px;
+  border: 2px solid #E2E8F0;
+  transition: all 0.2s;
+}
+
+.badge-card.earned {
+  border-color: var(--yellow);
+  background: #FFFBEB;
+}
+
+.badge-card.locked { opacity: 0.5; }
+
+.badge-emoji  { font-size: 1.8rem; margin-bottom: 4px; }
+.badge-name   { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+.badge-status { font-size: 0.7rem; color: var(--text-light); margin-top: 2px; }
+
+/* ============================================
+   SUBJECTS SECTION
+   ============================================ */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.subject-card {
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.subject-emoji { font-size: 2.4rem; margin-bottom: 8px; }
+
+.subject-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.subject-card p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+/* Lessons grid */
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.lesson-card {
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 18px;
+  transition: all 0.2s;
+  background: white;
+}
+
+.lesson-card.done {
+  border-color: var(--green);
+  background: #F0FFF4;
+}
+
+.lesson-card:hover { box-shadow: var(--shadow); }
+
+.lesson-card-emoji { font-size: 2rem; margin-bottom: 8px; }
+
+.lesson-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.lesson-card p {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.lesson-pts {
+  font-size: 0.82rem;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.done-badge {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.lesson-actions { margin-top: 8px; }
+
+/* Lesson view */
+.lesson-view {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.lesson-emoji { font-size: 4rem; margin-bottom: 12px; }
+
+.lesson-view h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.lesson-subject {
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.lesson-content {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.lesson-points {
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.success-msg {
+  background: #F0FFF4;
+  border: 2px solid var(--green);
+  color: #276749;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.completed-badge {
+  color: var(--green);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ============================================
+   QUIZ SECTION
+   ============================================ */
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 2px solid #E2E8F0;
+  border-radius: 14px;
+  background: white;
+  transition: all 0.2s;
+}
+
+.quiz-card.done { border-color: var(--green); background: #F0FFF4; }
+.quiz-card:hover { box-shadow: var(--shadow); }
+
+.quiz-emoji { font-size: 2rem; }
+
+.quiz-info { flex: 1; }
+.quiz-info h3 { font-size: 1rem; font-weight: 800; }
+.quiz-info p  { font-size: 0.82rem; color: var(--text-light); margin-top: 2px; }
+
+/* Question cards */
+.question-card {
+  border: 2px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.question-text {
+  font-size: 1rem;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.option-btn {
+  padding: 12px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.option-btn:hover {
+  border-color: var(--primary);
+  background: #F0EEFF;
+}
+
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+/* Result view */
+.result-view {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.result-emoji { font-size: 5rem; margin-bottom: 12px; }
+
+.result-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.result-score {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.result-points {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.result-message {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+/* ============================================
+   RESPONSIVE (works on phones too)
+   ============================================ */
+@media (max-width: 600px) {
+  .game-menu { gap: 10px; }
+  .game-btn  { width: 130px; height: 130px; }
+  .game-btn-icon { font-size: 1.8rem; }
+
+  .section-area  { padding: 0 12px 30px; }
+  .section-card  { padding: 18px; }
+
+  .subjects-grid { grid-template-columns: 1fr 1fr; }
+  .options-grid  { grid-template-columns: 1fr; }
+
+  .stats-row { gap: 8px; }
+  .stat-card { min-width: 80px; }
+}
